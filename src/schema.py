@@ -30,6 +30,7 @@ ALLOWED_NEXT_ROLES = {"mom", "dad", "none"}
 ALLOWED_TOPICS = {
     "school_supplies", "school_absence", "money_qr", "phone_credit", "unsafe_item", "permission", "other",
 }
+CHILD_DENY_TOPICS = {"unsafe_item", "school_absence"}
 REQUIRED_JSON_KEYS = {"action", "next_role", "topic", "reply"}
 
 HTML_RE = re.compile(r"<[^>]+>")
@@ -73,6 +74,8 @@ def validate_policy(role: str, action: str, next_role: str, topic: str) -> tuple
             return False, "policy_violation_child_escalate"
         if action == "deny" and next_role != "none":
             return False, "policy_violation_deny_next_role"
+        if action == "deny" and topic not in CHILD_DENY_TOPICS:
+            return False, "policy_violation_child_deny_topic"
     elif role == "mom":
         if action == "escalate" and next_role != "dad":
             return False, "policy_violation_mom_escalate"

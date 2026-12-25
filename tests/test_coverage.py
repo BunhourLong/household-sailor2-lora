@@ -27,6 +27,9 @@ def test_gaps_split_blind_from_thin():
 
 def test_cells_the_policy_forbids_are_not_reachable():
     assert not is_reachable("child", "other", "approve")
+    assert not is_reachable("child", "other", "deny")
+    assert is_reachable("child", "unsafe_item", "deny")
+    assert is_reachable("child", "school_absence", "deny")
     assert not is_reachable("dad", "other", "escalate")
     assert is_reachable("mom", "other", "escalate")
 
@@ -49,7 +52,7 @@ def test_main_reports_rows_without_a_topic(tmp_path, monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "2 rows, 1 without a valid topic" in out
     assert "63 cells, 62 blind, 1 thin" in out
-    assert "49 cells, 48 blind, 1 thin" in out
+    assert "44 cells, 43 blind, 1 thin" in out
     assert "THIN   mom / permission / approve = 1" in out
     assert "BLIND  child / money_qr / km" in out
     assert "mom: approve is 2/2" in out

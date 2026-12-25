@@ -31,6 +31,8 @@ def test_prompt_lists_every_key_and_topic():
         (("mom", "escalate", "dad", "money_qr"), "ok"),
         (("dad", "deny", "none", "other"), "ok"),
         (("child", "approve", "none", "permission"), "policy_violation_child"),
+        (("child", "deny", "none", "permission"), "policy_violation_child_deny_topic"),
+        (("child", "deny", "none", "school_absence"), "ok"),
         (("mom", "approve", "dad", "permission"), "policy_violation_mom_final"),
         (("dad", "escalate", "mom", "other"), "policy_violation_dad"),
         (("admin", "approve", "none", "other"), "bad_role"),
