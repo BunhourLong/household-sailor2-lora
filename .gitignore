@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+.pytest_cache/
+notebooks/.ipynb_checkpoints/
+runs/
+adapters/
+release/
+data/processed/
+data/processed_*/
